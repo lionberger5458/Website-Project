@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Post Malone Fanpage | Contact</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Send your favorite Post Malone song, album, or concert story to the fanpage.">
+    <meta name="keywords" content="Contact Post Malone fan site, Post Malone fans, Post Malone message">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="logo-wrap">
+        <a href="index.html">
+            <img src="pm_L.jpg" alt="Post Malone holding up a heart sign">
+        </a>
+        <h1>Post Malone Fanpage</h1>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="albums.html">Albums</a></li>
+            <li><a href="tours.html">Tours</a></li>
+            <li><a href="bio.html">Bio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h2>Share Your Post Malone Story</h2>
+
+    <img class="inline-image" src="pm_contact.jpg" alt="Image of Post Malone">
+
+    <p>
+        Use this form to send a question or tell us your favorite song/album.
+    </p>
+
+    <form id="contactForm" novalidate>
+        <label for="name">Name<span aria-hidden="true">*</span>:</label>
+        <input type="text" id="name" name="name" aria-required="true">
+
+        <label for="email">Email<span aria-hidden="true">*</span>:</label>
+        <input type="email" id="email" name="email" aria-required="true">
+
+        <label for="favoriteSong">Favorite Post Malone Song:</label>
+        <input type="text" id="favoriteSong" name="favoriteSong" placeholder="Example: Circles">
+
+        <label for="message">Your Message<span aria-hidden="true">*</span>:</label>
+        <textarea id="message" name="message" aria-required="true"></textarea>
+
+        <input type="submit" value="Send Message">
+    </form>
+
+    <p id="formMessage" aria-live="polite"></p>
+
+    <h3>Don't Hesitate</h3>
+    <p>
+        Contact us for any questions or further information!!
+    </p>
+</main>
+
+
+<script>
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMessage');
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        let errors = [];
+
+        if (!name) {
+            errors.push("Name is required.");
+        }
+        if (!email) {
+            errors.push("Email is required.");
+        }
+        if (!message) {
+            errors.push("Message is required.");
+        }
+
+        if (errors.length > 0) {
+            msg.textContent = "Please fix the following before submitting: " + errors.join(" ");
+            msg.style.color = "#f97316";
+        } else {
+            msg.textContent = "Thank you! Your message has been received.";
+            msg.style.color = "#22c55e";
+            form.reset();
+        }
+    });
+</script>
+</body>
+</html>
